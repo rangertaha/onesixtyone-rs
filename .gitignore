@@ -4,3 +4,5 @@
 plans/
 PLAN.md
 *.plan.md
+/dist
+.claude/plans/
