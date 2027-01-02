@@ -1,0 +1,18 @@
+# Default SNMP community strings to try, one per line.
+# Blank lines and lines starting with # are ignored.
+public
+private
+cisco
+community
+snmp
+snmpd
+secret
+admin
+default
+password
+manager
+read
+write
+monitor
+all private
+all public

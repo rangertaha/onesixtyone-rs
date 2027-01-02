@@ -2,5 +2,65 @@
 name = "onesixtyone-rs"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+authors = ["Rangertaha"]
+description = "Fast SNMP community scanner with device info, like onesixtyone and snmpcheck"
+repository = "https://github.com/rangertaha/onesixtyone-rs"
+homepage = "https://rangertaha.github.io/onesixtyone-rs/"
+readme = "README.md"
+keywords = ["snmp", "onesixtyone", "network", "scanner", "security"]
+categories = ["command-line-utilities", "network-programming"]
+include = ["/src", "/data", "/tests", "/LICENSE", "/README.md", "/CHANGELOG.md"]
 
 [dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.3"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.deb]
+maintainer = "Rangertaha"
+copyright = "2026, Rangertaha"
+license-file = ["LICENSE", "0"]
+section = "net"
+priority = "optional"
+depends = "$auto"
+extended-description = """\
+onesixtyone-rs sends SNMP GET requests to hosts to find the ones that answer \
+to a community string, like onesixtyone, and has an info mode that reads a \
+device's system and interface details, like snmpcheck. It takes \
+onesixtyone's options and output format and adds JSON output."""
+assets = [
+    ["target/release/onesixtyone-rs", "usr/bin/", "755"],
+    ["data/community.txt", "usr/share/onesixtyone-rs/", "644"],
+    ["README.md", "usr/share/doc/onesixtyone-rs/", "644"],
+    ["CHANGELOG.md", "usr/share/doc/onesixtyone-rs/", "644"],
+    ["target/dist/onesixtyone-rs.1", "usr/share/man/man1/", "644"],
+    ["target/dist/onesixtyone-rs.bash", "usr/share/bash-completion/completions/onesixtyone-rs", "644"],
+    ["target/dist/_onesixtyone-rs", "usr/share/zsh/vendor-completions/", "644"],
+    ["target/dist/onesixtyone-rs.fish", "usr/share/fish/vendor_completions.d/", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Fast SNMP community scanner with device info, like onesixtyone and snmpcheck"
+license = "GPL-3.0-or-later"
+url = "https://github.com/rangertaha/onesixtyone-rs"
+auto-req = "no"
+assets = [
+    { source = "target/release/onesixtyone-rs", dest = "/usr/bin/onesixtyone-rs", mode = "755" },
+    { source = "data/community.txt", dest = "/usr/share/onesixtyone-rs/community.txt", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/doc/onesixtyone-rs/LICENSE", mode = "644", doc = true },
+    { source = "README.md", dest = "/usr/share/doc/onesixtyone-rs/README.md", mode = "644", doc = true },
+    { source = "CHANGELOG.md", dest = "/usr/share/doc/onesixtyone-rs/CHANGELOG.md", mode = "644", doc = true },
+    { source = "target/dist/onesixtyone-rs.1", dest = "/usr/share/man/man1/onesixtyone-rs.1", mode = "644", doc = true },
+    { source = "target/dist/onesixtyone-rs.bash", dest = "/usr/share/bash-completion/completions/onesixtyone-rs", mode = "644" },
+    { source = "target/dist/_onesixtyone-rs", dest = "/usr/share/zsh/site-functions/_onesixtyone-rs", mode = "644" },
+    { source = "target/dist/onesixtyone-rs.fish", dest = "/usr/share/fish/vendor_completions.d/onesixtyone-rs.fish", mode = "644" },
+]
